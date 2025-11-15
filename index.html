@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Page To-Do App</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #2980b9, #6dd5fa, #ffffff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 400px;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .input-section {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    #taskInput {
+        width: 70%;
+        padding: 10px;
+        border: 2px solid #2980b9;
+        border-radius: 8px;
+        outline: none;
+    }
+
+    #addBtn {
+        padding: 10px;
+        background: #2980b9;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #addBtn:hover {
+        background: #1c5f8c;
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    li {
+        background: #f2f2f2;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .deleteBtn {
+        background: #e74c3c;
+        border: none;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .deleteBtn:hover {
+        background: #c0392b;
+    }
+
+    .completed {
+        text-decoration: line-through;
+        color: gray;
+    }
+</style>
+
+</head>
+<body>
+
+    <div class="container">
+        <h1>To-Do List App</h1>
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter your task...">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+
+<script>
+    const input = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("taskList");
+
+    addBtn.addEventListener("click", () => {
+        const text = input.value.trim();
+        if (text === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        createTask(text);
+        input.value = "";
+    });
+
+    function createTask(text) {
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.textContent = text;
+
+        span.addEventListener("click", () => {
+            span.classList.toggle("completed");
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "deleteBtn";
+
+        deleteBtn.addEventListener("click", () => {
+            list.removeChild(li);
+        });
+
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+    }
+</script>
+
+</body>
+</html>
